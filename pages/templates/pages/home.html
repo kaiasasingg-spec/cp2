@@ -1,0 +1,11 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}{{ shop_name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ shop_name }}</h1>
+    <p>Вітаємо в нашому магазині!</p>
+    <p>Ми продаємо комп'ютерну техніку та аксесуари за доступними цінами.</p>
+    <p>Товарів у каталозі: {{ products_count }}</p>
+    <p><a href="{% url 'products:list' %}">Перейти до каталогу</a></p>
+{% endblock %}

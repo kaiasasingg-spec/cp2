@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}TechShop{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'pages:home' %}">Home</a> |
+        <a href="{% url 'pages:about' %}">About</a> |
+        <a href="{% url 'products:list' %}">All Products</a> |
+        <a href="{% url 'products:available' %}">Available Products</a>
+    </nav>
+    <hr>
+
+    {% block content %}{% endblock %}
+
+    <hr>
+    <p>TechShop, {% now "Y" %}</p>
+</body>
+</html>

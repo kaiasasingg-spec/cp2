@@ -1,0 +1,35 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+    <p>Кількість товарів на сторінці: {{ products|length }}</p>
+    <p>
+        Сортування:
+        <a href="?sort=name">за назвою</a> |
+        <a href="?sort=price">ціна за зростанням</a> |
+        <a href="?sort=-price">ціна за спаданням</a> |
+        <a href="?sort=quantity">за кількістю</a> |
+        <a href="?">без сортування</a>
+    </p>
+
+    {% for product in products %}
+        <div>
+            <h3>{{ forloop.counter }}. <a href="{% url 'products:detail' product.id %}">{{ product.name }}</a></h3>
+            <p>Ціна: {{ product.price|floatformat:2 }} грн</p>
+            <p>Категорія: {{ product.category|upper }}</p>
+            <p>Опис: {{ product.description|truncatewords:8 }}</p>
+            <p>Кількість: {{ product.quantity }}</p>
+            <p>
+                {% if product.quantity == 0 %}Немає в наявності
+                {% elif product.quantity <= 5 %}Закінчується
+                {% else %}В наявності
+                {% endif %}
+            </p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Товари відсутні.</p>
+    {% endfor %}
+{% endblock %}

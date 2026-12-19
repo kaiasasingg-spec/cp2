@@ -1,0 +1,16 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Про магазин{% endblock %}
+
+{% block content %}
+    <h1>{{ shop_name }}</h1>
+    <p>Інтернет-магазин комп'ютерної техніки. Доставляємо по всій Україні.</p>
+    <p>Email: {{ email }}</p>
+    <p>Телефон: {{ phone }}</p>
+    <p>Графік роботи:</p>
+    <ul>
+        {% for line in schedule %}
+            <li>{{ line }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'pages/base.html' %}
+
+{% block title %}Сторінку не знайдено{% endblock %}
+
+{% block content %}
+    <h1>404</h1>
+    <p>Сторінку або товар не знайдено.</p>
+    <p><a href="{% url 'products:list' %}">Повернутися до каталогу</a></p>
+{% endblock %}
